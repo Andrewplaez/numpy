@@ -713,7 +713,16 @@ PyArray_Transpose(PyArrayObject *ap, PyArray_Dims *permute)
             reverse_permutation[i] = -1;
         }
         for (i = 0; i < n; i++) {
-            int axis = axes[i];
+            npy_intp axis_value = axes[i];
+
+            if (axis_value < -PyArray_NDIM(ap) 
+            || axis_value >= PyArray_NDIM(ap)) {
+                PyErr_SetString(PyExc_ValueError, "invalid axis");
+                return NULL;
+            }
+            
+            int axis = (int)axis_value;
+
             if (check_and_adjust_axis(&axis, PyArray_NDIM(ap)) < 0) {
                 return NULL;
             }

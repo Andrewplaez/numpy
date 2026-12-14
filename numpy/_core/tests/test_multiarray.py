@@ -2286,6 +2286,9 @@ class TestMethods:
         assert_raises(ValueError, lambda: a.transpose(0))
         assert_raises(ValueError, lambda: a.transpose(0, 0))
         assert_raises(ValueError, lambda: a.transpose(0, 1, 2))
+        #axes bigger than 32bits must be tested as well
+        assert_raises(ValueError, lambda: a.transpose(2**32, 1))
+        assert_raises(ValueError, lambda: a.transpose(2**32 + 1, 2**33))
 
     def test_sort(self):
         # test ordering for floats and complex containing nans. It is only
